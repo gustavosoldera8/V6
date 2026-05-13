@@ -1,0 +1,292 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LEVOUTEC • ROI EXECUTIVO</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#020817;
+color:white;
+}
+.container{
+padding:30px;
+max-width:1400px;
+margin:auto;
+}
+.header{
+background:linear-gradient(90deg,#041326,#071d36);
+border:1px solid #00ff88;
+border-radius:24px;
+padding:30px;
+margin-bottom:24px;
+box-shadow:0 0 25px rgba(0,255,136,.15);
+}
+.logo{
+font-size:48px;
+font-weight:800;
+color:#00ff88;
+}
+.subtitle{
+opacity:.8;
+margin-top:10px;
+font-size:20px;
+}
+.grid{
+display:grid;
+grid-template-columns:380px 1fr;
+gap:24px;
+}
+.card{
+background:#071224;
+border-radius:24px;
+padding:24px;
+box-shadow:0 10px 40px rgba(0,0,0,.35);
+}
+.card h2{
+color:#00ff88;
+margin-top:0;
+}
+label{
+display:block;
+margin-top:18px;
+margin-bottom:8px;
+opacity:.9;
+}
+input{
+width:100%;
+padding:16px;
+border-radius:14px;
+border:none;
+background:#172338;
+color:white;
+font-size:18px;
+box-sizing:border-box;
+}
+.kpis{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:18px;
+margin-bottom:24px;
+}
+.kpi{
+background:#071224;
+border-radius:22px;
+padding:24px;
+}
+.kpi-title{
+opacity:.7;
+font-size:18px;
+margin-bottom:12px;
+}
+.kpi-value{
+font-size:44px;
+font-weight:800;
+color:#00ff88;
+}
+.chartWrap{
+background:#071224;
+border-radius:24px;
+padding:24px;
+margin-bottom:24px;
+}
+.resume{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+}
+.resume p{
+font-size:20px;
+line-height:1.7;
+}
+.highlight{
+color:#00ff88;
+font-weight:bold;
+}
+@media(max-width:1000px){
+.grid{grid-template-columns:1fr;}
+.kpis{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div class="header">
+<div class="logo">LEVOUTEC • ROI EXECUTIVO</div>
+<div class="subtitle">Plataforma estratégica de redução operacional.</div>
+</div>
+
+<div class="grid">
+
+<div class="card">
+<h2>Dados Operacionais</h2>
+
+<label>Quantidade veículos</label>
+<input id="veiculos" type="number" value="40">
+
+<label>Custo operacional por veículo</label>
+<input id="custo" type="number" value="3000">
+
+<label>Valor combustível</label>
+<input id="combustivel" type="number" value="6.4">
+
+<label>Consumo médio km/l</label>
+<input id="consumo" type="number" value="5">
+
+<label>KM veículo/dia</label>
+<input id="km" type="number" value="200">
+
+<label>Dias úteis</label>
+<input id="dias" type="number" value="22">
+
+<label>Implantação Levoutec</label>
+<input id="implantacao" type="number" value="5000">
+
+<label>Mensalidade Levoutec</label>
+<input id="mensalidade" type="number" value="2800">
+
+</div>
+
+<div>
+
+<div class="kpis">
+
+<div class="kpi">
+<div class="kpi-title">Economia Mensal</div>
+<div class="kpi-value" id="ecoMensal">R$ 0</div>
+</div>
+
+<div class="kpi">
+<div class="kpi-title">Economia Anual</div>
+<div class="kpi-value" id="ecoAnual">R$ 0</div>
+</div>
+
+<div class="kpi">
+<div class="kpi-title">Redução Operacional</div>
+<div class="kpi-value" id="reducao">0%</div>
+</div>
+
+<div class="kpi">
+<div class="kpi-title">Payback</div>
+<div class="kpi-value" id="payback">0 meses</div>
+</div>
+
+</div>
+
+<div class="chartWrap">
+<canvas id="grafico"></canvas>
+</div>
+
+<div class="card">
+<h2>Resumo Executivo</h2>
+
+<div class="resume">
+<div>
+<p><span class="highlight">Custo Atual:</span> <span id="custoAtual"></span></p>
+<p><span class="highlight">Custo Otimizado:</span> <span id="custoNovo"></span></p>
+<p><span class="highlight">Investimento Total:</span> <span id="investimento"></span></p>
+</div>
+
+<div>
+<p><span class="highlight">ROI Anual:</span> <span id="roi"></span></p>
+<p><span class="highlight">Economia Projetada:</span> <span id="ecoProj"></span></p>
+<p><span class="highlight">Payback:</span> <span id="paybackResumo"></span></p>
+</div>
+</div>
+
+<p style="margin-top:25px;font-size:20px;line-height:1.8;">
+A plataforma Levoutec projeta redução operacional baseada em otimização logística,
+roteirização inteligente e redução de improdutividade operacional.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+const ctx=document.getElementById('grafico');
+
+const chart=new Chart(ctx,{
+type:'bar',
+data:{
+labels:['Atual','Com Levoutec'],
+datasets:[{
+label:'Custo operacional',
+data:[0,0],
+backgroundColor:['#334155','#00ff88']
+}]
+},
+options:{
+plugins:{legend:{labels:{color:'white'}}},
+scales:{
+y:{ticks:{color:'white'}},
+x:{ticks:{color:'white'}}
+}
+}
+});
+
+function moeda(v){
+return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+}
+
+function calcular(){
+
+const veiculos=+document.getElementById('veiculos').value;
+const custo=+document.getElementById('custo').value;
+const km=+document.getElementById('km').value;
+const dias=+document.getElementById('dias').value;
+const implantacao=+document.getElementById('implantacao').value;
+const mensalidade=+document.getElementById('mensalidade').value;
+
+const custoAtual=(veiculos*custo)+(km*dias*veiculos*1.28);
+
+const reducaoPerc=11.6;
+
+const custoNovo=custoAtual*(1-(reducaoPerc/100));
+
+const economiaMensal=custoAtual-custoNovo;
+const economiaAnual=economiaMensal*12;
+
+const investimento=(mensalidade*12)+implantacao;
+
+const roi=((economiaAnual-investimento)/investimento)*100;
+
+const payback=investimento/economiaMensal;
+
+document.getElementById('ecoMensal').innerHTML=moeda(economiaMensal);
+document.getElementById('ecoAnual').innerHTML=moeda(economiaAnual);
+document.getElementById('reducao').innerHTML=reducaoPerc.toFixed(1)+'%';
+document.getElementById('payback').innerHTML=payback.toFixed(1)+' meses';
+
+document.getElementById('custoAtual').innerHTML=moeda(custoAtual);
+document.getElementById('custoNovo').innerHTML=moeda(custoNovo);
+document.getElementById('investimento').innerHTML=moeda(investimento);
+document.getElementById('roi').innerHTML=roi.toFixed(1)+'% ao ano';
+document.getElementById('ecoProj').innerHTML=moeda(economiaAnual);
+document.getElementById('paybackResumo').innerHTML=payback.toFixed(1)+' meses';
+
+chart.data.datasets[0].data=[custoAtual,custoNovo];
+chart.update();
+
+}
+
+document.querySelectorAll('input').forEach(i=>{
+i.addEventListener('input',calcular);
+});
+
+calcular();
+
+</script>
+
+</body>
+</html>
